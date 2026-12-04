@@ -13,8 +13,8 @@ Each market has a composite index, top gainers and losers, and a table of every 
 ## How prices move
 
 - A brawler lists at **$100** (IPO) the first time it's played in a market.
-- Win: +4.5%. Loss: −3%. Draw: 0%.
-- The in-game grade adds (grade − 66) × 0.25%, so an S-grade win is about +10.5% and a D-grade loss about −8%. Moves are capped at ±15%.
+- Win: +4%. Loss: −3.5%. Draw: 0%.
+- The in-game grade adds (grade − 67) × 0.25%, so an S-grade win is about +10% and a D-grade loss about −9%. Moves are capped at ±15%.
 - The composite index starts at 1,000 and moves half as much as each trade in its market.
 
 Settings live at the top of the script in `docs/index.html` (`WIN`, `LOSS`, `GRADE_K`, `GRADE_MID`, `CAP`, `INDEX_DAMP`).
