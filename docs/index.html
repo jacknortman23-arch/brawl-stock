@@ -137,7 +137,7 @@
 
   // Pricing model (see README).
   var START_PRICE = 100, START_INDEX = 1000;
-  var WIN = 0.04, LOSS = -0.04, GRADE_K = 0.0025, GRADE_MID = 70, CAP = 0.15;
+  var WIN = 0.045, LOSS = -0.03, GRADE_K = 0.0025, GRADE_MID = 66, CAP = 0.15, INDEX_DAMP = 0.5;
 
   var SECTIONS = [
     { key: "#QUJL8CLUC", label: "YAWOOZEE", idx: "YWZ" },
@@ -203,7 +203,7 @@
         var trade = { t: g.time, r: r, before: before, after: s.price, res: R, grade: letter, ovr: ovr, map: g.map, mode: g.mode, k: p.kills, dth: p.deaths, dmg: p.damage, sym: s.sym, name: name };
         s.trades.push(trade);
         s.pts.push({ t: g.time, v: s.price, trade: trade });
-        index = index * (1 + r);
+        index = index * (1 + r * INDEX_DAMP);
         series.push({ t: g.time, v: index, trade: trade });
       });
       return { sec: sec, stocks: Object.keys(stocks).map(function (k) { return stocks[k]; }), index: series, w: w, l: l, d: d };
@@ -350,7 +350,7 @@
         return '<th data-s="' + c[0] + '" class="' + (state.sort === c[0] ? "sorted" : "") + '">' + c[1] + (state.sort === c[0] ? (state.dir < 0 ? " ↓" : " ↑") : "") + '</th>';
       }).join("") + '</tr></thead><tbody id="rows"></tbody></table></div></div>';
 
-    h += '<div class="how"><b>How prices move:</b> every brawler is a stock that lists at $100 the first time it is played in this market. Each ranked game is a trade: a win adds 4%, a loss takes 4% off, and the in-game grade pushes it further (an S-grade win is about +9%, a D-grade loss about −10%). The composite index starts at 1,000 and moves with every trade in its market. Data updates from the ranked stats site every few minutes.</div>';
+    h += '<div class="how"><b>How prices move:</b> every brawler is a stock that lists at $100 the first time it is played in this market. Each ranked game is a trade: a win adds 4.5%, a loss takes 3% off, and the in-game grade pushes it further (an S-grade win is about +10.5%, a D-grade loss about −8%). The composite index starts at 1,000 and moves half as much as each trade in its market. Data updates from the ranked stats site every few minutes.</div>';
 
     $("main").innerHTML = h;
     lineChart($("idxChart"), windowPts(m.index, cut), { startLabel: "Market open", showSym: true });
